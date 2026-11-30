@@ -1,358 +1,668 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- ====================== ✅ 标签页图标 ====================== -->
-    <link rel="icon" href="https://github.com/Meng-shuo/Meng-shuo.github.io/raw/main/imgs/favicon.png" type="image/png">
-    
-    <title>Ms 个人主页</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>孟硕 · 航天器、导航与遥感</title>
+<meta name="description" content="孟硕的个人主页：航天器、导航与遥感方向的研究笔记与文章。">
+<meta name="theme-color" content="#070a0f">
+<link rel="icon" href="imgs/favicon.png" type="image/png">
 
-        body {
-            background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
-            color: #333;
-            line-height: 1.6;
-        }
+<meta property="og:type" content="website">
+<meta property="og:title" content="孟硕 · 航天器、导航与遥感">
+<meta property="og:description" content="航天器、导航与遥感方向的研究笔记与文章。">
+<meta property="og:url" content="https://meng-shuo.github.io/">
+<meta property="og:image" content="https://meng-shuo.github.io/imgs/profile.png">
 
-        .container {
-            display: flex;
-            max-width: 1400px;
-            margin: 0 auto;
-            min-height: 100vh;
-        }
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "孟硕",
+  "alternateName": "Meng Shuo",
+  "url": "https://meng-shuo.github.io/",
+  "email": "2418433006@qq.com",
+  "sameAs": [
+    "https://github.com/Meng-shuo",
+    "https://www.zhihu.com/people/ai-mi-3-64-5"
+  ],
+  "knowsAbout": ["航天器", "导航", "遥感", "图像处理"]
+}
+</script>
 
-        .sidebar {
-            width: 280px;
-            background: #e0e9f2;
-            padding: 20px 10px;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-        }
+<style>
+  :root{
+    --bg:#070a0f;
+    --panel:#080c12;
+    --text:#e9e7df;
+    --body:#c9ced2;
+    --muted:#8a939d;
+    --faint:#7b858f;
+    --line:rgba(233,231,223,.10);
+    --line-strong:rgba(233,231,223,.18);
+    --accent:#c86a45;
+    --orbit:#5d7f98;
+    --mono:"Consolas","SFMono-Regular","Roboto Mono",monospace;
+    --sans:"Helvetica Neue","Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--accent);color:#0b0e13}
+  :focus-visible{outline:1px solid var(--accent);outline-offset:4px}
 
-        .sidebar .title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            padding: 15px 20px;
-            background: #222;
-            color: #fff;
-            margin-bottom: 15px;
-            border-radius: 4px;
-        }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
+  .shell{position:relative;z-index:1;display:flex;min-height:100vh;max-width:1640px;margin:0 auto}
 
-        .nav-list {
-            list-style: none;
-            margin-bottom: 20px;
-        }
+  /* ---------- 左侧栏 ---------- */
+  .sidebar{
+    width:348px;flex:none;position:sticky;top:0;height:100vh;overflow-y:auto;
+    padding:32px 34px 20px;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;
+    background:linear-gradient(180deg,rgba(8,12,18,.94),rgba(7,10,15,.97));
+    scrollbar-width:thin;scrollbar-color:#232b35 transparent;
+  }
+  .sidebar::-webkit-scrollbar{width:6px}
+  .sidebar::-webkit-scrollbar-thumb{background:#232b35;border-radius:3px}
 
-        .nav-list li {
-            margin: 5px 0;
-        }
+  .brand{display:flex;justify-content:space-between;align-items:center;gap:14px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+  .brand .mark{display:flex;align-items:center;gap:8px;color:var(--muted)}
+  .brand .mark::before{content:"";width:5px;height:5px;background:var(--accent);display:block}
+  .crosshair{width:14px;height:14px;color:var(--faint);opacity:.8}
 
-        .nav-list a {
-            display: flex;
-            align-items: center;
-            padding: 12px 20px;
-            color: #333;
-            text-decoration: none;
-            border-radius: 4px;
-            transition: background 0.3s;
-            cursor: pointer;
-        }
+  .profile{margin-top:24px}
+  .avatar-wrap{position:relative;width:136px;height:136px}
+  .avatar-orbit{position:absolute;inset:0;width:100%;height:100%;color:var(--orbit);opacity:.55;overflow:visible}
+  .avatar-wrap img{position:absolute;left:20px;top:20px;width:96px;height:96px;border-radius:50%;
+    object-fit:cover;filter:saturate(.82) contrast(1.04) brightness(.98)}
+  .avatar-ring{position:absolute;left:19px;top:19px;width:98px;height:98px;border-radius:50%;
+    border:1px solid rgba(233,231,223,.22);pointer-events:none}
 
-        .nav-list a:hover, .nav-list a.active {
-            background: #f0f4f8;
-        }
+  .name{margin-top:18px;font-size:32px;line-height:1.15;letter-spacing:.04em;font-weight:600}
+  .name-en{margin-top:7px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--faint)}
+  .role{margin-top:12px;font-size:14px;color:var(--body);line-height:1.8}
+  .role span{color:var(--faint);padding:0 7px}
+  .bio{margin-top:9px;font-size:14px;line-height:1.9;color:var(--muted);max-width:25em}
 
-        .profile-card {
-            background: #e0e9f2;
-            border-radius: 4px;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
+  .focus{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:16px;font-family:var(--mono);
+    font-size:11px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+  .focus span{position:relative;padding-left:12px}
+  .focus span::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:1px;background:var(--orbit)}
 
-        .profile-avatar {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: #ddd;
-            margin: 0 auto 10px;
-            overflow: hidden;
-        }
+  .nav{margin-top:20px;padding-top:10px;border-top:1px solid var(--line)}
+  .nav a{position:relative;display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+    padding:8px 0 8px 16px;font-size:14px;color:var(--muted);border-bottom:1px solid transparent;
+    transition:color .2s,border-color .2s}
+  .nav a::before{content:"";position:absolute;left:0;top:50%;width:8px;height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:left;transition:transform .25s}
+  .nav a span{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+  .nav a:hover{color:var(--text)}
+  .nav a:hover::before,.nav a[aria-current="page"]::before{transform:scaleX(1)}
+  .nav a[aria-current="page"]{color:var(--text);border-bottom-color:var(--line)}
 
-        .profile-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
+  .side-spacer{flex:1;min-height:14px}
+  .contact{padding-top:14px;border-top:1px solid var(--line)}
+  .contact-label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase;margin-bottom:5px}
+  .contact a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;
+    font-size:13px;color:var(--body);transition:color .2s}
+  .contact a span:first-child{color:var(--muted);font-size:12px;flex:none}
+  .contact a span:last-child{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--muted);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .contact a[href^="mailto"] span:last-child{color:var(--body)}
+  .contact a:hover,.contact a:hover span:last-child{color:var(--accent)}
 
-        .profile-name {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
+  .satellite{display:none}
 
-        .profile-stats {
-            display: flex;
-            justify-content: center;
-            gap: 50px;
-            margin: 15px 0;
-        }
+  .utc{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--faint)}
+  .utc time{font-size:12px;color:var(--muted);letter-spacing:.06em}
 
-        .stat-item {
-            text-align: center;
-        }
+  .side-foot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);
+    font-size:10px;letter-spacing:.08em;color:var(--faint)}
 
-        .stat-label {
-            font-size: 0.9rem;
-            color: #888;
-        }
+  /* 可读性下限：标签不小于 12px，正文不小于 14px */
+  .brand,.brand .mark,.name-en,.focus,.contact-label,.utc,.side-foot,
+  .topbar,.kicker,.list-head,.post-date,.post-meta,.list-note span:last-child,
+  .main-foot,.back,.article-meta,.copy,.area dt,.craft figcaption,.nav a span{font-size:12px}
+  .list-note{font-size:14px}
+  .craft svg{opacity:.72}
 
-        .tooltip {
-            position: relative;
-            cursor: default;
-        }
-        .tooltip:hover::after {
-            content: attr(data-text);
-            position: absolute;
-            bottom: 120%;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #333;
-            color: #fff;
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            white-space: nowrap;
-            z-index: 10;
-        }
+  /* ---------- 右侧主区 ---------- */
+  .main{flex:1;min-width:0;position:relative;display:flex;flex-direction:column}
+  .main-inner{position:relative;z-index:1;width:100%;max-width:820px;margin:0 auto;
+    padding:42px 64px 34px;display:flex;flex-direction:column;flex:1}
 
-        .content {
-            flex: 1;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            gap: 25px;
-        }
+  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    padding-bottom:15px;border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+  .topbar .right{color:var(--faint)}
 
-        .post-card {
-            background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
+  .view{animation:viewIn .32s ease both}
+  @keyframes viewIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+  [hidden]{display:none !important}
 
-        .post-title {
-            font-size: 1.8rem;
-            font-weight: 600;
-            color: #222;
-            text-align: center;
-        }
+  .page-head{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:40px;align-items:end;
+    padding:52px 0 40px;border-bottom:1px solid var(--line-strong)}
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:14px}
+  .page-head h1{font-size:clamp(38px,4.6vw,56px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
+  .page-intro{font-size:14px;line-height:1.9;color:var(--muted);padding-bottom:5px}
 
-        .post-meta {
-            font-size: 1.1rem;
-            color: #777;
-            text-align: center;
-        }
+  .list-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+    padding:30px 0 11px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;
+    color:var(--faint);text-transform:uppercase}
+  .list-head .count{color:var(--muted)}
 
-        .post-desc {
-            font-size: 1.2rem;
-            line-height: 1.7;
-            color: #444;
-        }
+  .post{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr) 86px;gap:26px;
+    align-items:start;padding:27px 0;border-bottom:1px solid var(--line);transition:padding .25s}
+  .post::before{content:"";position:absolute;left:-18px;top:0;bottom:-1px;width:1px;background:var(--accent);
+    transform:scaleY(0);transform-origin:top;transition:transform .25s}
+  .post:hover{padding-left:8px}
+  .post:hover::before{transform:scaleY(1)}
+  .post-date{font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--faint);padding-top:6px}
+  .post h2{font-size:24px;font-weight:600;line-height:1.4;letter-spacing:-.01em;transition:color .2s}
+  .post:hover h2{color:var(--accent)}
+  .post p{margin-top:5px;font-size:14px;line-height:1.8;color:var(--muted)}
+  .post-meta{display:flex;justify-content:flex-end;align-items:center;gap:12px;padding-top:6px;
+    font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+  .post-arrow{font-size:18px;line-height:1;color:var(--accent);transition:transform .25s}
+  .post:hover .post-arrow{transform:translate(3px,-3px)}
 
-        /* 正文内链接样式（和知乎一致，默认蓝色下划线） */
-        .post-desc a {
-            color: #0066cc;
-            text-decoration: underline;
-        }
+  .list-note{display:flex;justify-content:space-between;gap:20px;padding:16px 0;
+    font-size:12px;color:var(--faint)}
+  .list-note span:last-child{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 
-        .btn-container {
-            text-align: center;
-            margin-top: 10px;
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
+  .page-list{display:flex;flex-direction:column;flex:1}
+  .craft{margin-top:auto;padding:54px 0 8px;display:flex;flex-direction:column;align-items:flex-end}
+  .craft svg{width:min(400px,92%);height:auto;color:var(--orbit);opacity:.68}
+  .craft figcaption{width:min(400px,92%);display:flex;justify-content:space-between;gap:16px;
+    margin-top:10px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);
+    font-size:10px;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
 
-        .read-more {
-            display: inline-block;
-            padding: 12px 24px;
-            background: #222;
-            color: #fff;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 1.1rem;
-            transition: background 0.3s;
-            cursor: pointer;
-        }
+  .main-foot{margin-top:auto;display:flex;justify-content:space-between;gap:20px;
+    padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);
+    font-size:10px;letter-spacing:.08em;color:var(--faint)}
 
-        .read-more:hover {
-            background: #444;
-        }
+  /* ---------- 文章阅读页 ---------- */
+  .back{display:inline-flex;align-items:center;gap:9px;margin-bottom:34px;
+    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);transition:color .2s}
+  .back::before{content:"";width:22px;height:1px;background:var(--faint);transition:width .2s}
+  .back:hover{color:var(--accent)}
+  .back:hover::before{width:32px;background:var(--accent)}
 
-        .page {
-            display: none;
-        }
+  .article-head h1{font-size:clamp(32px,4.2vw,48px);line-height:1.22;letter-spacing:-.03em;font-weight:600;
+    max-width:16em}
+  .article-meta{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;margin-top:20px;
+    padding-bottom:24px;border-bottom:1px solid var(--line);font-family:var(--mono);
+    font-size:11px;letter-spacing:.05em;color:var(--faint)}
+  .article-meta .cat{color:var(--accent)}
+  .copy{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--faint);
+    padding:0;transition:color .2s}
+  .copy:hover{color:var(--accent)}
 
-        .page.active {
-            display: block;
-        }
-    </style>
+  .article-body{padding-top:30px;max-width:44em;font-size:16px;line-height:2.05;color:var(--body)}
+  .article-body > p:first-child{font-size:18px;line-height:1.95;color:var(--text)}
+  .article-body p + p{margin-top:1.15em}
+  .article-body h2{font-size:20px;line-height:1.5;color:var(--text);margin:2.2em 0 .8em;letter-spacing:-.01em}
+  .article-body strong{color:var(--text);font-weight:600}
+  .article-body a{color:var(--accent);border-bottom:1px solid rgba(200,106,69,.4);padding-bottom:1px}
+  .article-body a:hover{border-bottom-color:var(--accent)}
+  .article-body ul{padding-left:1.3em;margin:1em 0}
+  .article-body li{margin:.35em 0}
+  .article-body blockquote{margin:1.4em 0;padding-left:20px;border-left:1px solid var(--accent);color:var(--muted)}
+  .article-end{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);
+    font-size:12px;color:var(--faint);display:flex;justify-content:space-between;gap:20px}
+  .article-end a{color:var(--muted)}
+  .article-end a:hover{color:var(--accent)}
+
+  /* ---------- 关于页 ---------- */
+  .about-lede{font-size:19px;line-height:1.9;letter-spacing:-.01em;color:var(--text);max-width:30em;margin-top:4px}
+  .about-copy{margin-top:22px;max-width:42em;font-size:15px;line-height:2;color:var(--muted)}
+  .about-copy p + p{margin-top:1em}
+  .areas{margin-top:40px;border-top:1px solid var(--line)}
+  .area{display:grid;grid-template-columns:128px minmax(0,1fr);gap:24px;padding:19px 0;
+    border-bottom:1px solid var(--line)}
+  .area dt{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--accent);padding-top:3px}
+  .area dd{font-size:14px;line-height:1.9;color:var(--muted);max-width:36em}
+  .about-contact{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;
+    font-size:14px;color:var(--muted)}
+  .about-contact a{color:var(--body);border-bottom:1px solid var(--line-strong);padding-bottom:2px}
+  .about-contact a:hover{color:var(--accent);border-color:var(--accent)}
+
+  /* ---------- 移动端 ---------- */
+  /* 可读性下限：标签不小于 12px，正文不小于 14px */
+  .brand,.brand .mark,.name-en,.focus,.contact-label,.utc,.side-foot,
+  .topbar,.kicker,.list-head,.post-date,.post-meta,.list-note span:last-child,
+  .main-foot,.back,.article-meta,.copy,.area dt,.craft figcaption,.nav a span{font-size:12px}
+  .list-note{font-size:14px}
+  .craft svg{opacity:.72}
+
+  @media (max-width:1000px){
+    .sidebar{width:300px;padding:30px 26px 22px}
+    .main-inner{padding:36px 40px 28px}
+    .page-head{grid-template-columns:1fr;gap:14px}
+    .page-intro{max-width:32em}
+  }
+  @media (max-width:820px){
+    .shell{display:block}
+    .sidebar{position:relative;width:auto;height:auto;overflow:visible;border-right:0;
+      border-bottom:1px solid var(--line);padding:26px 22px 22px}
+    .avatar-wrap{width:112px;height:112px;margin-top:22px}
+    .avatar-wrap img{left:16px;top:16px;width:80px;height:80px}
+    .avatar-ring{left:15px;top:15px;width:82px;height:82px}
+    .name{font-size:30px;margin-top:18px}
+    .profile{display:grid;grid-template-columns:112px minmax(0,1fr);gap:22px;align-items:start}
+    .profile-text{padding-top:14px}
+    .name,.name-en,.role,.bio,.focus{margin-top:0}
+    .name{margin-top:0}
+    .name-en{margin-top:4px}
+    .role{margin-top:9px}
+    .bio{margin-top:7px;font-size:14px}
+    .focus{margin-top:11px}
+    .profile-text{min-width:0}
+    .nav{display:flex;gap:22px;margin-top:22px;padding-top:0;border-top:0}
+    .nav a{flex:1;padding:10px 0 10px 14px;border-bottom:1px solid var(--line)}
+    .nav a span{display:none}
+    .side-spacer{display:none}
+    .contact{margin-top:20px;padding-top:14px}
+    .contact a{padding:5px 0}
+    .satellite{display:none}
+    .craft{display:none}
+    .utc{margin-top:14px;max-width:220px}
+    .side-foot{margin-top:12px}
+    .main-inner{max-width:none;padding:26px 22px 22px}
+    .topbar{padding-bottom:12px;font-size:9px}
+    .page-head{padding:34px 0 28px}
+    .page-head h1{font-size:38px}
+    .list-head{padding-top:24px}
+    .post{grid-template-columns:1fr 22px;gap:5px 14px;padding:20px 0}
+    .post-date{grid-column:1/-1;padding:0}
+    .post h2{font-size:21px}
+    .post p{font-size:14px}
+    .post-meta{grid-row:2;grid-column:2;padding:2px 0 0}
+    .post-meta .cat{display:none}
+    .post:hover{padding-left:0}
+    .post::before{display:none}
+    .article-body{font-size:15.5px;line-height:2}
+    .article-end{flex-direction:column;gap:6px}
+    .area{grid-template-columns:1fr;gap:6px}
+    .about-lede{font-size:17px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .view{animation:none}
+    .post,.post::before,.post-arrow,.nav a::before{transition:none}
+  }
+</style>
 </head>
 <body>
 
-<div class="container">
-    <div class="sidebar">
-        <div class="title">Ms 的个人主页</div>
-        <ul class="nav-list">
-            <li><a data-page="home" class="nav-btn active">🏠 首页</a></li>
-            <li><a data-page="about" class="nav-btn">👤 关于</a></li>
-        </ul>
+<canvas id="stars" aria-hidden="true"></canvas>
 
-        <div class="profile-card">
-            <div class="profile-avatar">
-                <img src="https://github.com/Meng-shuo/Meng-shuo.github.io/blob/main/imgs/profile.png?raw=true" alt="头像">
-        </div>
-            <div class="profile-name">Meng Shuo</div>
-            <div class="profile-stats">
-                <div class="stat-item tooltip" data-text="E-mail->2418433006@qq.com">
-                    <a href="https://mail.qq.com" target="_blank" style="text-decoration:none;color:inherit">
-                        <div class="stat-label">E-mail</div>
-                    </a>
-                </div>
-                <div class="stat-item tooltip" data-text="zhihu->https://www.zhihu.com/people/ai-mi-3-64-5">
-                    <a href="https://www.zhihu.com/people/ai-mi-3-64-5" target="_blank" style="text-decoration:none;color:inherit">
-                        <div class="stat-label">知乎</div>
-                    </a>
-                </div>
-            </div>
-        </div>
+<div class="shell">
+
+  <!-- 左侧：个人信息与联系方式 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark">MS / MENG SHUO</span>
+      <svg class="crosshair" viewBox="0 0 14 14" fill="none" stroke="currentColor" aria-hidden="true">
+        <circle cx="7" cy="7" r="4.2"></circle>
+        <path d="M7 0v3M7 11v3M0 7h3M11 7h3"></path>
+      </svg>
     </div>
 
-    <div class="content">
-        <div id="page-home" class="page active">
-            <div id="article-list"></div>
-        </div>
+    <div class="profile">
+      <div class="avatar-wrap">
+        <svg class="avatar-orbit" viewBox="0 0 148 148" fill="none" aria-hidden="true">
+          <ellipse cx="74" cy="74" rx="72" ry="46" transform="rotate(-24 74 74)" stroke="currentColor" stroke-width="1"></ellipse>
+          <circle cx="140" cy="45" r="2.2" fill="currentColor"></circle>
+        </svg>
+        <img src="imgs/profile.png" alt="孟硕的头像">
+        <span class="avatar-ring"></span>
+      </div>
 
-        <div id="page-about" class="page">
-            <div class="post-card">
-                <h2 class="post-title">关于我</h2>
-                <div class="post-desc" style="text-align:center">
-                    Meng Shuo<br>
-                    专业方向：导航、遥感、图像处理相关研究
-                </div>
-            </div>
+      <div class="profile-text">
+        <h1 class="name">孟硕</h1>
+        <div class="name-en">MENG SHUO</div>
+        <p class="role">硕士研究生<span>·</span>航天器方向</p>
+        <p class="bio">关注航天器、导航与遥感。把研究过程中的方法、实验和阅读整理在这里。</p>
+        <div class="focus">
+          <span>航天器</span>
+          <span>导航</span>
+          <span>遥感</span>
         </div>
-
-        <div id="page-article" class="page">
-            <div class="post-card">
-                <h2 class="post-title" id="detail-title"></h2>
-                <div class="post-meta" id="detail-date"></div>
-                <div class="post-desc" id="detail-content"></div>
-                <div class="btn-container">
-                    <div class="read-more" data-page="home">返回首页</div>
-                </div>
-            </div>
-        </div>
+      </div>
     </div>
+
+    <nav class="nav" aria-label="页面导航">
+      <a href="#articles" data-nav="articles">文章 <span>Writing</span></a>
+      <a href="#about" data-nav="about">关于 <span>About</span></a>
+    </nav>
+
+    <div class="side-spacer"></div>
+
+    <div class="contact">
+      <div class="contact-label">Contact</div>
+      <a href="mailto:2418433006@qq.com"><span>Email</span><span>2418433006@qq.com</span></a>
+      <a href="https://github.com/Meng-shuo" target="_blank" rel="noopener"><span>GitHub</span><span>Meng-shuo ↗</span></a>
+      <a href="https://www.zhihu.com/people/ai-mi-3-64-5" target="_blank" rel="noopener"><span>知乎</span><span>ai-mi-3-64-5 ↗</span></a>
+    </div>
+
+    <div class="utc"><span>UTC</span><time id="utc" aria-label="协调世界时">--:--:--</time></div>
+    <div class="side-foot"><span>© <span id="year">2026</span> 孟硕</span><span>PERSONAL SITE</span></div>
+  </aside>
+
+  <!-- 右侧：文章与页面 -->
+  <main class="main">
+    <div class="main-inner">
+      <div class="topbar">
+        <span>Personal Site</span>
+        <span class="right">2026 / CN</span>
+      </div>
+
+      <!-- 文章列表 -->
+      <section class="view page-list" data-view="articles" id="view-articles">
+        <div class="page-head">
+          <div>
+            <p class="kicker">Writing</p>
+            <h1>文章</h1>
+          </div>
+          <p class="page-intro">研究笔记、实验记录，<br>以及还没成文的想法。</p>
+        </div>
+
+        <div class="list-head"><span>全部文章</span><span class="count"><span id="post-count">01</span> Posts</span></div>
+        <div id="post-list"></div>
+        <div class="list-note"><span>更多内容正在整理。</span><span>Coming Soon</span></div>
+
+        <figure class="craft" aria-hidden="true">
+          <svg viewBox="0 0 360 190" fill="none" stroke="currentColor" stroke-width=".9">
+            <ellipse cx="180" cy="96" rx="170" ry="66" stroke-dasharray="2 8" opacity=".35"></ellipse>
+            <path d="M0 96h360" stroke-dasharray="1 6" opacity=".3"></path>
+            <rect x="22" y="76" width="106" height="40"></rect>
+            <path d="M22 96h106M48.5 76v40M75 76v40M101.5 76v40"></path>
+            <rect x="232" y="76" width="106" height="40"></rect>
+            <path d="M232 96h106M258.5 76v40M285 76v40M311.5 76v40"></path>
+            <path d="M128 96h14M218 96h14"></path>
+            <rect x="142" y="66" width="76" height="60"></rect>
+            <path d="M142 96h76M180 66v60"></path>
+            <rect x="154" y="78" width="52" height="12"></rect>
+            <path d="M180 66V52M172 52h16"></path>
+            <circle cx="180" cy="42" r="9"></circle>
+            <path d="M171 42a9 9 0 0 1 18 0" opacity=".6"></path>
+            <path d="M150 126v8M160 126v8M200 126v8M210 126v8"></path>
+            <path d="M20 96v4M60 96v4M100 96v4M140 96v4M220 96v4M260 96v4M300 96v4M340 96v4" opacity=".5"></path>
+          </svg>
+          <figcaption><span>Fig. 01</span><span>Spacecraft / 航天器 · 在轨示意</span></figcaption>
+        </figure>
+      </section>
+
+      <!-- 文章详情 -->
+      <section class="view" data-view="article" id="view-article" hidden>
+        <a class="back" href="#articles">返回文章列表</a>
+        <div class="article-head">
+          <h1 id="article-title"></h1>
+          <div class="article-meta">
+            <span class="cat" id="article-cat"></span>
+            <span id="article-date"></span>
+            <button class="copy" id="copy-link" type="button">复制链接</button>
+          </div>
+        </div>
+        <div class="article-body" id="article-body"></div>
+        <div class="article-end">
+          <span>写于 <span id="article-end-date"></span></span>
+          <a href="#articles">← 返回列表</a>
+        </div>
+      </section>
+
+      <!-- 关于 -->
+      <section class="view" data-view="about" id="view-about" hidden>
+        <div class="page-head">
+          <div>
+            <p class="kicker">About</p>
+            <h1>关于</h1>
+          </div>
+          <p class="page-intro">一份简单的自我介绍，<br>以及这个站点在做什么。</p>
+        </div>
+
+        <p class="about-lede">孟硕，硕士研究生，航天器方向。关注导航、遥感与图像处理，也关心研究过程如何被清楚地记录。</p>
+        <div class="about-copy">
+          <p>这里记录研究过程中的方法、实验和阅读，也放一些和课题无关的观察。网站是手工搭建的静态页面，没有模板和插件，内容会随研究推进慢慢长出来。</p>
+          <p>目前主要在整理硕士论文相关的文献与实验。如果你也在做相近的工作，欢迎写信交流。</p>
+        </div>
+
+        <dl class="areas">
+          <div class="area"><dt>Aerospace</dt><dd>关注航天器方向的研究与工程问题，以及在轨任务中的观测与数据处理。</dd></div>
+          <div class="area"><dt>Navigation</dt><dd>GNSS 精密定位、误差建模与解算流程的可复现性。</dd></div>
+          <div class="area"><dt>Remote Sensing</dt><dd>几何校正、影像配准与融合，让不同来源的影像在空间上对得准。</dd></div>
+        </dl>
+
+        <div class="about-contact">
+          <span>联系：</span>
+          <a href="mailto:2418433006@qq.com">2418433006@qq.com</a>
+          <a href="https://github.com/Meng-shuo" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://www.zhihu.com/people/ai-mi-3-64-5" target="_blank" rel="noopener">知乎 ↗</a>
+        </div>
+      </section>
+
+      <footer class="main-foot">
+        <span>© <span id="year-2">2026</span> 孟硕</span>
+        <span>Made by hand · HTML / CSS</span>
+      </footer>
+    </div>
+  </main>
 </div>
 
 <script>
-// ==============================================
-// 🔥 以后所有文章 只在这里改！复制粘贴即可
-// ==============================================
+/* ============================================================
+   文章数据
+   新增文章：复制下面一个 { ... } 块，改 id、title、date、category、intro、content 即可。
+   id 不能重复；content 里可以直接写 HTML（<p>、<a>、<strong>、<ul> 等）。
+   ============================================================ */
 const articles = [
-    {
-        id: 1,
-        title: "本站介绍",
-        date: "2026-04-11",
-        intro: "A simple introduction for this web.",
-        // 👇 点击阅读全文后显示的完整内容，直接在这里写
-        content: `
-           要介绍的内容写在这里，换行用<br><br>
-           <h2>这里应该也可以设置文章结构，标题什么的</h2>
-            <strong>更新</strong><br>
-            <ul>
-                <li>写更新日志，可以设成列表格式</li>
-            </ul><br>
-            <strong>讲义链接</strong>: <a href="docs/A.M.LectNote.pdf" target="_blank">A.M.LectNote.pdf</a>
-        `
-    },
-    {
-        id: 2,
-        title: "遥感图像处理实验",
-        date: "2026-04-11",
-        intro: "几何精校正、配准、融合等实验流程整理。",
-        content: `
-            本文记录遥感图像处理完整流程：<br>
-            1. 几何精校正与GCP选取<br>
-            2. 重采样方法对比（最近邻、双线性、三次卷积）<br>
-            3. 融合效果评价<br><br>
-            <strong>实验报告链接</strong>: <a href="docs/rs_process.pdf" target="_blank">遥感图像处理实验报告.pdf</a>
-        `
-    }
+  {
+    id: 1,
+    title: "本站介绍",
+    date: "2026-04-11",
+    category: "随笔",
+    intro: "这个站点放什么，以及它会怎么更新。",
+    content: `
+      <p>这是一个个人主页，用来整理我在航天器方向的研究笔记、实验记录和阅读。</p>
+      <p>页面结构很简单：左侧是个人信息与联系方式，右侧是文章列表。点开标题进入阅读，返回列表也只需要一次点击。</p>
+      <p>目前内容还在整理中。第一篇文章会从最近在做的工作开始，之后会慢慢补上方法、实验和一些还没成文的推导。</p>
+      <p>之前整理的《分析力学概要》讲义放在 <a href="docs/%E5%88%86%E6%9E%90%E5%8A%9B%E5%AD%A6%E6%A6%82%E8%A6%81.pdf" target="_blank" rel="noopener">这里</a>，可以下载。</p>
+      <p>如果你也在做相近的工作，欢迎通过左侧的邮箱联系我。</p>
+    `
+  }
 ];
 
-// 生成首页文章列表
-const listEl = document.getElementById("article-list");
-articles.forEach(art => {
-    listEl.innerHTML += `
-        <div class="post-card">
-            <h2 class="post-title">${art.title}</h2>
-            <div class="post-meta">${art.date}</div>
-            <div class="post-desc">${art.intro}</div>
-            <div class="btn-container">
-                <div class="read-more" data-art-id="${art.id}">阅读全文</div>
-            </div>
-        </div>
-    `;
-});
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-// 切换页面
-function showPage(pageId) {
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-' + pageId).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-    document.querySelector(`[data-page="${pageId}"]`)?.classList.add('active');
-    history.pushState({}, '', pageId === 'home' ? '/' : '/' + pageId);
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
 }
 
-// 打开文章详情
-function showArticle(id) {
-    const art = articles.find(a => a.id === id);
-    document.getElementById('detail-title').innerText = art.title;
-    document.getElementById('detail-date').innerText = art.date;
-    document.getElementById('detail-content').innerHTML = art.content;
-
-    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById('page-article').classList.add('active');
-    history.pushState({}, '', '/article/' + id);
+function formatDate(date){
+  return date.replace(/-/g, ".");
 }
 
-// 绑定所有按钮
-document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.addEventListener('click', () => showPage(btn.dataset.page));
+/* ---------- 文章列表 ---------- */
+function renderList(){
+  const list = $("#post-list");
+  list.innerHTML = articles.map(article => `
+    <a class="post" href="#article/${article.id}">
+      <div class="post-date">${formatDate(article.date)}</div>
+      <div>
+        <h2>${escapeHtml(article.title)}</h2>
+        <p>${escapeHtml(article.intro)}</p>
+      </div>
+      <div class="post-meta">
+        <span class="cat">${escapeHtml(article.category)}</span>
+        <span class="post-arrow">↗</span>
+      </div>
+    </a>
+  `).join("");
+
+  $("#post-count").textContent = String(articles.length).padStart(2, "0");
+}
+
+/* ---------- 页面切换 ---------- */
+function showView(name){
+  $$("[data-view]").forEach(view => {
+    view.hidden = view.dataset.view !== name;
+  });
+
+  const active = $(`[data-view="${name}"]`);
+  if(active){
+    active.classList.remove("view");
+    void active.offsetWidth;
+    active.classList.add("view");
+  }
+
+  const navName = name === "article" ? "articles" : name;
+  $$(".nav a").forEach(link => {
+    if(link.dataset.nav === navName){
+      link.setAttribute("aria-current", "page");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function renderArticle(article){
+  $("#article-title").textContent = article.title;
+  $("#article-cat").textContent = article.category;
+  $("#article-date").textContent = formatDate(article.date);
+  $("#article-end-date").textContent = formatDate(article.date);
+  $("#article-body").innerHTML = article.content;
+}
+
+function route(){
+  const hash = location.hash.replace(/^#\/?/, "");
+
+  if(hash.startsWith("article/")){
+    const id = Number(hash.split("/")[1]);
+    const article = articles.find(item => item.id === id);
+    if(article){
+      renderArticle(article);
+      showView("article");
+      document.title = `${article.title} · 孟硕`;
+      return;
+    }
+  }
+
+  if(hash === "about"){
+    showView("about");
+    document.title = "关于 · 孟硕";
+    return;
+  }
+
+  showView("articles");
+  document.title = "孟硕 · 航天器、导航与遥感";
+}
+
+/* ---------- 复制文章链接 ---------- */
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    return navigator.clipboard.writeText(text).catch(() => legacyCopy(text));
+  }
+  return legacyCopy(text);
+}
+
+function legacyCopy(text){
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  const ok = document.execCommand("copy");
+  area.remove();
+  return ok ? Promise.resolve() : Promise.reject(new Error("copy failed"));
+}
+
+$("#copy-link").addEventListener("click", async () => {
+  const button = $("#copy-link");
+  try{
+    await copyText(location.href);
+    button.textContent = "已复制";
+    setTimeout(() => { button.textContent = "复制链接"; }, 1600);
+  }catch(error){
+    button.textContent = "复制失败";
+    setTimeout(() => { button.textContent = "复制链接"; }, 1600);
+  }
 });
 
-document.querySelectorAll('[data-art-id]').forEach(btn => {
-    btn.addEventListener('click', () => showArticle(+btn.dataset.artId));
-});
+/* ---------- UTC 时钟 ---------- */
+function tickClock(){
+  const now = new Date();
+  $("#utc").textContent = now.toISOString().slice(11, 19);
+}
+tickClock();
+setInterval(tickClock, 1000);
 
-document.querySelectorAll('[data-page]').forEach(btn => {
-    btn.addEventListener('click', () => showPage(btn.dataset.page));
-});
+/* ---------- 年份 ---------- */
+const currentYear = String(new Date().getFullYear());
+$("#year").textContent = currentYear;
+$("#year-2").textContent = currentYear;
+
+/* ---------- 背景星点 ---------- */
+(function starfield(){
+  const canvas = $("#stars");
+  const ctx = canvas.getContext("2d");
+  let stars = [];
+
+  function resize(){
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = width < 700 ? 55 : Math.min(150, Math.round(width * height / 11000));
+    stars = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() < .86 ? .55 : 1.05,
+      a: .10 + Math.random() * .32
+    }));
+    draw();
+  }
+
+  function draw(){
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    ctx.clearRect(0, 0, width, height);
+
+    stars.forEach(star => {
+      ctx.beginPath();
+      ctx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(233,231,223,${star.a})`;
+      ctx.fill();
+    });
+  }
+
+  window.addEventListener("resize", resize);
+  resize();
+})();
+
+/* ---------- 启动 ---------- */
+renderList();
+window.addEventListener("hashchange", route);
+route();
 </script>
 </body>
 </html>
