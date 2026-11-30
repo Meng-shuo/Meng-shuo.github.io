@@ -12,7 +12,7 @@
 <meta property="og:title" content="孟硕 · 航天器、导航与遥感">
 <meta property="og:description" content="航天器、导航与遥感方向的研究笔记与文章。">
 <meta property="og:url" content="https://meng-shuo.github.io/">
-<meta property="og:image" content="https://meng-shuo.github.io/imgs/profile.png">
+<meta property="og:image" content="https://meng-shuo.github.io/imgs/profile-cat.jpg">
 
 <script type="application/ld+json">
 {
@@ -21,10 +21,8 @@
   "name": "孟硕",
   "alternateName": "Meng Shuo",
   "url": "https://meng-shuo.github.io/",
-  "email": "2418433006@qq.com",
   "sameAs": [
-    "https://github.com/Meng-shuo",
-    "https://www.zhihu.com/people/ai-mi-3-64-5"
+    "https://github.com/Meng-shuo"
   ],
   "knowsAbout": ["航天器", "导航", "遥感", "图像处理"]
 }
@@ -106,25 +104,22 @@
   .side-spacer{flex:1;min-height:14px}
   .contact{padding-top:14px;border-top:1px solid var(--line)}
   .contact-label{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--faint);text-transform:uppercase;margin-bottom:5px}
-  .contact a{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;
-    font-size:13px;color:var(--body);transition:color .2s}
-  .contact a span:first-child{color:var(--muted);font-size:12px;flex:none}
-  .contact a span:last-child{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--muted);
+  .contact a,.contact-link{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:4px 0;
+    font-size:13px;color:var(--body);transition:color .2s;text-align:left;width:100%}
+  .contact a span:first-child,.contact-link span:first-child{color:var(--muted);font-size:12px;flex:none}
+  .contact a span:last-child,.contact-link span:last-child{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--muted);
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .contact a[href^="mailto"] span:last-child{color:var(--body)}
-  .contact a:hover,.contact a:hover span:last-child{color:var(--accent)}
+  .contact a:hover,.contact a:hover span:last-child,
+  .contact-link:hover,.contact-link:hover span:last-child{color:var(--accent)}
 
-  .satellite{margin:16px 0 0;color:var(--orbit);opacity:.75}
-  .satellite svg{width:200px;height:auto;display:block}
-
-  .side-foot{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);
-    display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);
-    font-size:10px;letter-spacing:.08em;color:var(--faint)}
+  .about-craft{margin:52px 0 0;display:flex;justify-content:flex-end;color:var(--orbit);opacity:.8}
+  .about-craft svg{width:min(520px,100%);height:auto;display:block;overflow:visible}
+  .about-craft svg *{vector-effect:non-scaling-stroke}
 
   /* 可读性下限：标签不小于 12px，正文不小于 14px */
-  .brand,.brand .mark,.name-en,.focus,.contact-label,.side-foot,
-  .topbar,.kicker,.list-head,.post-date,.post-meta,.list-note span:last-child,
-  .main-foot,.back,.article-meta,.copy,.area dt,.nav a span{font-size:12px}
+  .brand,.brand .mark,.name-en,.focus,.contact-label,
+  .kicker,.list-head,.post-date,.post-meta,.list-note span:last-child,
+  .article-meta,.copy,.area dt,.nav a span{font-size:12px}
   .list-note{font-size:14px}
 
   /* ---------- 右侧主区 ---------- */
@@ -132,12 +127,7 @@
   .orbit-art{position:absolute;right:0;bottom:70px;width:520px;height:auto;
     color:var(--orbit);opacity:.3;pointer-events:none;z-index:0}
   .main-inner{position:relative;z-index:1;width:100%;max-width:820px;margin:0 auto;
-    padding:42px 64px 34px;display:flex;flex-direction:column;flex:1}
-
-  .topbar{display:flex;justify-content:space-between;align-items:baseline;gap:20px;
-    padding-bottom:15px;border-bottom:1px solid var(--line);font-family:var(--mono);
-    font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
-  .topbar .right{color:var(--faint)}
+    padding:44px 64px 40px;display:flex;flex-direction:column;flex:1}
 
   .view{animation:viewIn .32s ease both}
   @keyframes viewIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
@@ -174,16 +164,11 @@
     font-size:12px;color:var(--faint)}
   .list-note span:last-child{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 
-  .main-foot{margin-top:auto;display:flex;justify-content:space-between;gap:20px;
-    padding-top:20px;border-top:1px solid var(--line);font-family:var(--mono);
-    font-size:10px;letter-spacing:.08em;color:var(--faint)}
-
   /* ---------- 文章阅读页 ---------- */
-  .back{display:inline-flex;align-items:center;gap:9px;margin-bottom:34px;
-    font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);transition:color .2s}
-  .back::before{content:"";width:22px;height:1px;background:var(--faint);transition:width .2s}
-  .back:hover{color:var(--accent)}
-  .back:hover::before{width:32px;background:var(--accent)}
+  .back{display:inline-flex;align-items:center;gap:10px;margin-bottom:32px;padding:9px 15px;
+    border:1px solid var(--line-strong);color:var(--accent);font-size:14px;font-weight:600;
+    letter-spacing:.02em;transition:background .2s,border-color .2s,color .2s}
+  .back:hover{background:#fafaf7;border-color:var(--accent)}
 
   .article-head h1{font-size:clamp(32px,4.2vw,48px);line-height:1.22;letter-spacing:-.03em;font-weight:600;
     max-width:16em}
@@ -205,10 +190,6 @@
   .article-body ul{padding-left:1.3em;margin:1em 0}
   .article-body li{margin:.35em 0}
   .article-body blockquote{margin:1.4em 0;padding-left:20px;border-left:1px solid var(--accent);color:var(--muted)}
-  .article-end{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);
-    font-size:12px;color:var(--faint);display:flex;justify-content:space-between;gap:20px}
-  .article-end a{color:var(--muted)}
-  .article-end a:hover{color:var(--accent)}
 
   /* ---------- 关于页 ---------- */
   .about-lede{font-size:19px;line-height:1.9;letter-spacing:-.01em;color:var(--text);max-width:30em;margin-top:4px}
@@ -221,14 +202,14 @@
   .area dd{font-size:14px;line-height:1.9;color:var(--muted);max-width:36em}
   .about-contact{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline;
     font-size:14px;color:var(--muted)}
-  .about-contact a{color:var(--body);border-bottom:1px solid var(--line-strong);padding-bottom:2px}
-  .about-contact a:hover{color:var(--accent);border-color:var(--accent)}
+  .about-contact a,.about-link{color:var(--body);border-bottom:1px solid var(--line-strong);padding-bottom:2px;transition:color .2s,border-color .2s}
+  .about-contact a:hover,.about-link:hover{color:var(--accent);border-color:var(--accent)}
 
   /* ---------- 移动端 ---------- */
   /* 可读性下限：标签不小于 12px，正文不小于 14px */
-  .brand,.brand .mark,.name-en,.focus,.contact-label,.side-foot,
-  .topbar,.kicker,.list-head,.post-date,.post-meta,.list-note span:last-child,
-  .main-foot,.back,.article-meta,.copy,.area dt,.nav a span{font-size:12px}
+  .brand,.brand .mark,.name-en,.focus,.contact-label,
+  .kicker,.list-head,.post-date,.post-meta,.list-note span:last-child,
+  .article-meta,.copy,.area dt,.nav a span{font-size:12px}
   .list-note{font-size:14px}
 
   @media (max-width:1000px){
@@ -259,13 +240,9 @@
     .nav a span{display:none}
     .side-spacer{display:none}
     .contact{margin-top:20px;padding-top:14px}
-    .contact a{padding:5px 0}
-    .satellite{margin-top:14px}
-    .satellite svg{width:150px}
-    .side-foot{margin-top:12px}
+    .contact a,.contact-link{padding:5px 0}
     .main-inner{max-width:none;padding:26px 22px 22px}
     .orbit-art{display:none}
-    .topbar{padding-bottom:12px;font-size:9px}
     .page-head{padding:34px 0 28px}
     .page-head h1{font-size:38px}
     .list-head{padding-top:24px}
@@ -278,9 +255,10 @@
     .post:hover{padding-left:0}
     .post::before{display:none}
     .article-body{font-size:15.5px;line-height:2}
-    .article-end{flex-direction:column;gap:6px}
     .area{grid-template-columns:1fr;gap:6px}
     .about-lede{font-size:17px}
+    .about-craft{margin-top:38px;justify-content:center}
+    .about-craft svg{width:100%}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
@@ -309,7 +287,7 @@
           <ellipse cx="74" cy="74" rx="72" ry="46" transform="rotate(-24 74 74)" stroke="currentColor" stroke-width="1"></ellipse>
           <circle cx="140" cy="45" r="2.2" fill="currentColor"></circle>
         </svg>
-        <img src="imgs/profile.png" alt="孟硕的头像">
+        <img src="imgs/profile-cat.jpg" alt="孟硕的头像：黑猫插画">
         <span class="avatar-ring"></span>
       </div>
 
@@ -326,26 +304,6 @@
       </div>
     </div>
 
-    <figure class="satellite" aria-hidden="true">
-      <svg viewBox="0 0 360 190" fill="none" stroke="currentColor" stroke-width="1.1">
-        <ellipse cx="180" cy="96" rx="170" ry="66" stroke-dasharray="2 8" opacity=".35"></ellipse>
-        <path d="M0 96h360" stroke-dasharray="1 6" opacity=".3"></path>
-        <rect x="22" y="76" width="106" height="40"></rect>
-        <path d="M22 96h106M48.5 76v40M75 76v40M101.5 76v40"></path>
-        <rect x="232" y="76" width="106" height="40"></rect>
-        <path d="M232 96h106M258.5 76v40M285 76v40M311.5 76v40"></path>
-        <path d="M128 96h14M218 96h14"></path>
-        <rect x="142" y="66" width="76" height="60"></rect>
-        <path d="M142 96h76M180 66v60"></path>
-        <rect x="154" y="78" width="52" height="12"></rect>
-        <path d="M180 66V52M172 52h16"></path>
-        <circle cx="180" cy="42" r="9"></circle>
-        <path d="M171 42a9 9 0 0 1 18 0" opacity=".6"></path>
-        <path d="M150 126v8M160 126v8M200 126v8M210 126v8"></path>
-        <path d="M20 96v4M60 96v4M100 96v4M140 96v4M220 96v4M260 96v4M300 96v4M340 96v4" opacity=".5"></path>
-      </svg>
-    </figure>
-
     <nav class="nav" aria-label="页面导航">
       <a href="#articles" data-nav="articles">文章 <span>Writing</span></a>
       <a href="#about" data-nav="about">关于 <span>About</span></a>
@@ -355,12 +313,10 @@
 
     <div class="contact">
       <div class="contact-label">Contact</div>
-      <a href="mailto:2418433006@qq.com"><span>Email</span><span>2418433006@qq.com</span></a>
+      <button class="contact-link" type="button" data-contact="email" aria-label="打开邮箱"><span>Email</span><span>点击打开 ↗</span></button>
       <a href="https://github.com/Meng-shuo" target="_blank" rel="noopener"><span>GitHub</span><span>Meng-shuo ↗</span></a>
-      <a href="https://www.zhihu.com/people/ai-mi-3-64-5" target="_blank" rel="noopener"><span>知乎</span><span>S74390E2 ↗</span></a>
+      <button class="contact-link" type="button" data-contact="zhihu" aria-label="打开知乎主页"><span>知乎</span><span>点击打开 ↗</span></button>
     </div>
-
-    <div class="side-foot"><span>© <span id="year">2026</span> 孟硕</span><span>PERSONAL SITE</span></div>
   </aside>
 
   <!-- 右侧：文章与页面 -->
@@ -376,11 +332,6 @@
     </svg>
 
     <div class="main-inner">
-      <div class="topbar">
-        <span>Personal Site</span>
-        <span class="right">2026 / CN</span>
-      </div>
-
       <!-- 文章列表 -->
       <section class="view" data-view="articles" id="view-articles">
         <div class="page-head">
@@ -398,7 +349,7 @@
 
       <!-- 文章详情 -->
       <section class="view" data-view="article" id="view-article" hidden>
-        <a class="back" href="#articles">返回文章列表</a>
+        <a class="back" href="#articles">← 返回</a>
         <div class="article-head">
           <h1 id="article-title"></h1>
           <div class="article-meta">
@@ -408,10 +359,6 @@
           </div>
         </div>
         <div class="article-body" id="article-body"></div>
-        <div class="article-end">
-          <span>写于 <span id="article-end-date"></span></span>
-          <a href="#articles">← 返回列表</a>
-        </div>
       </section>
 
       <!-- 关于 -->
@@ -438,16 +385,91 @@
 
         <div class="about-contact">
           <span>联系：</span>
-          <a href="mailto:2418433006@qq.com">2418433006@qq.com</a>
+          <button class="about-link" type="button" data-contact="email">Email</button>
           <a href="https://github.com/Meng-shuo" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="https://www.zhihu.com/people/ai-mi-3-64-5" target="_blank" rel="noopener">知乎 ↗</a>
+          <button class="about-link" type="button" data-contact="zhihu">知乎</button>
         </div>
-      </section>
 
-      <footer class="main-foot">
-        <span>© <span id="year-2">2026</span> 孟硕</span>
-        <span>Made by hand · HTML / CSS</span>
-      </footer>
+        <figure class="about-craft" aria-hidden="true">
+          <svg viewBox="0 0 640 360" fill="none" stroke="currentColor" stroke-width="1">
+            <g opacity=".32">
+              <ellipse cx="320" cy="188" rx="296" ry="108" stroke-dasharray="2 10"></ellipse>
+              <path d="M12 188H628" stroke-dasharray="1 8"></path>
+              <path d="M50 184v8M110 184v8M170 184v8M470 184v8M530 184v8M590 184v8"></path>
+            </g>
+
+            <g stroke-width=".7" opacity=".45">
+              <path d="M38 50h12M44 44v12M590 302h12M596 296v12M596 54h12M602 48v12M40 304h12M46 298v12"></path>
+            </g>
+
+            <g>
+              <rect x="30" y="155" width="226" height="68"></rect>
+              <path d="M30 189h226M86.5 155v68M143 155v68M199.5 155v68"></path>
+              <path d="M30 172h226M30 206h226" opacity=".35"></path>
+              <path d="M52 155v6M75 155v6M108 155v6M130 155v6M165 155v6M187 155v6M222 155v6M244 155v6" opacity=".45"></path>
+            </g>
+
+            <g>
+              <rect x="384" y="155" width="226" height="68"></rect>
+              <path d="M384 189h226M440.5 155v68M497 155v68M553.5 155v68"></path>
+              <path d="M384 172h226M384 206h226" opacity=".35"></path>
+              <path d="M406 155v6M428 155v6M462 155v6M484 155v6M518 155v6M540 155v6M575 155v6M597 155v6" opacity=".45"></path>
+            </g>
+
+            <g>
+              <path d="M256 184h12M256 194h12M372 184h12M372 194h12"></path>
+              <circle cx="262" cy="189" r="2.4"></circle>
+              <circle cx="378" cy="189" r="2.4"></circle>
+            </g>
+
+            <g>
+              <rect x="268" y="146" width="104" height="86" rx="2"></rect>
+              <path d="M268 174h104M268 204h104M294 146v86M346 146v86"></path>
+              <rect x="302" y="156" width="36" height="10"></rect>
+              <path d="M302 161h36" opacity=".5"></path>
+              <circle cx="282" cy="160" r="3"></circle>
+              <rect x="354" y="156" width="8" height="8"></rect>
+              <path d="M276 210h88" opacity=".7"></path>
+              <path d="M276 216h88M276 222h88M276 228h88" opacity=".4"></path>
+              <path d="M320 232v10M312 242h16" opacity=".6"></path>
+            </g>
+
+            <g>
+              <path d="M320 146v-12"></path>
+              <path d="M286 124Q320 94 354 124"></path>
+              <path d="M286 124H354"></path>
+              <path d="M320 108v10"></path>
+              <circle cx="320" cy="104" r="3.2"></circle>
+              <path d="M286 124L320 108L354 124" opacity=".4"></path>
+              <path d="M306 124v6M334 124v6" opacity=".4"></path>
+            </g>
+
+            <g>
+              <path d="M372 160l38-22"></path>
+              <circle cx="412" cy="136" r="4"></circle>
+              <path d="M408 132l8 8M416 132l-8 8" opacity=".7"></path>
+              <path d="M268 164l-16-10" opacity=".5"></path>
+            </g>
+
+            <g>
+              <path d="M282 146v-8M358 146v-8"></path>
+              <rect x="278" y="134" width="8" height="8"></rect>
+              <rect x="354" y="134" width="8" height="8"></rect>
+              <path d="M282 134v-4M358 134v-4" opacity=".5"></path>
+            </g>
+
+            <g>
+              <path d="M284 232v8l-4 5h8zM300 232v8l-4 5h8zM336 232v8l-4 5h8zM352 232v8l-4 5h8z"></path>
+            </g>
+
+            <g opacity=".55">
+              <path d="M272 212h96" stroke-dasharray="2 3"></path>
+              <circle cx="268" cy="232" r="1.5" fill="currentColor" stroke="none"></circle>
+              <circle cx="372" cy="232" r="1.5" fill="currentColor" stroke="none"></circle>
+            </g>
+          </svg>
+        </figure>
+      </section>
     </div>
   </main>
 </div>
@@ -467,7 +489,7 @@ const articles = [
     intro: "这个站点放什么，以及它会怎么更新。",
     content: `
       <p>这是一个个人主页，用来整理我在航天器方向的研究笔记、实验记录和阅读。</p>
-      <p>页面结构很简单：左侧是个人信息与联系方式，右侧是文章列表。点开标题进入阅读，返回列表也只需要一次点击。</p>
+      <p>页面结构很简单：左侧是个人信息与联系方式，右侧是文章列表。点开标题进入阅读，返回也只需要一次点击。</p>
       <p>目前内容还在整理中。第一篇文章会从最近在做的工作开始，之后会慢慢补上方法、实验和一些还没成文的推导。</p>
       <p>之前整理的《分析力学概要》讲义放在 <a href="docs/%E5%88%86%E6%9E%90%E5%8A%9B%E5%AD%A6%E6%A6%82%E8%A6%81.pdf" target="_blank" rel="noopener">这里</a>，可以下载。</p>
       <p>如果你也在做相近的工作，欢迎通过左侧的邮箱联系我。</p>
@@ -542,7 +564,6 @@ function renderArticle(article){
   $("#article-title").textContent = article.title;
   $("#article-cat").textContent = article.category;
   $("#article-date").textContent = formatDate(article.date);
-  $("#article-end-date").textContent = formatDate(article.date);
   $("#article-body").innerHTML = article.content;
 }
 
@@ -602,10 +623,33 @@ $("#copy-link").addEventListener("click", async () => {
   }
 });
 
-/* ---------- 年份 ---------- */
-const currentYear = String(new Date().getFullYear());
-$("#year").textContent = currentYear;
-$("#year-2").textContent = currentYear;
+/* ---------- 联系方式：点击时才解码 ---------- */
+const privateContacts = {
+  email: "=02bj5ScxBkNwAzMzQDOxQjM",
+  zhihu: "=UTL0YTLz0Sat1Sah9SZsB3blB3Lt92YuUHaphmeuc3d39yL6MHc0RHa"
+};
+
+function openContact(key){
+  const encoded = privateContacts[key];
+  if(!encoded) return;
+
+  let value = "";
+  try{
+    value = atob(encoded.split("").reverse().join(""));
+  }catch(error){
+    return;
+  }
+
+  if(key === "email"){
+    window.location.href = "mailto:" + value;
+  }else if(key === "zhihu"){
+    window.open(value, "_blank", "noopener,noreferrer");
+  }
+}
+
+$$("[data-contact]").forEach(button => {
+  button.addEventListener("click", () => openContact(button.dataset.contact));
+});
 
 /* ---------- 启动 ---------- */
 renderList();
