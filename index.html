@@ -131,7 +131,7 @@
   .orbit-art{position:absolute;right:0;bottom:70px;width:520px;height:auto;
     color:var(--orbit);opacity:.3;pointer-events:none;z-index:0}
   .main-inner{position:relative;z-index:1;width:100%;max-width:820px;margin:0 auto;
-    padding:44px 64px 40px;display:flex;flex-direction:column;flex:1}
+    padding:30px 64px 40px;display:flex;flex-direction:column;flex:1}
   .main-inner::before,.main-inner::after{content:"+";position:absolute;font-family:var(--mono);
     font-size:14px;line-height:1;color:var(--faint);opacity:.5;pointer-events:none;z-index:2}
   .main-inner::before{top:18px;right:0}
@@ -141,7 +141,7 @@
   @keyframes viewIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
   [hidden]{display:none !important}
 
-  .page-head{display:block;padding:52px 0 40px;border-bottom:1px solid var(--line-strong)}
+  .page-head{display:block;padding:44px 0 40px;border-bottom:1px solid var(--line-strong)}
   .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--accent);
     text-transform:uppercase;margin-bottom:14px}
   .page-head h1{font-size:clamp(38px,4.6vw,56px);font-weight:600;line-height:1.1;letter-spacing:-.03em}
@@ -355,7 +355,7 @@
         <div class="page-head">
           <div>
             <p class="kicker">Writing</p>
-            <h2>文章</h2>
+            <h1>文章</h1>
           </div>
         </div>
 
@@ -458,7 +458,10 @@ function renderList(){
     </a>
   `).join("");
 
-  $("#post-count").textContent = String(articles.length).padStart(2, "0");
+  const count = $("#post-count");
+  if(count){
+    count.textContent = String(articles.length).padStart(2, "0");
+  }
 }
 
 /* ---------- 页面切换 ---------- */
@@ -507,19 +510,19 @@ function route(){
     if(article){
       renderArticle(article);
       showView("article");
-      document.title = `${article.title} · 孟硕`;
+      document.title = `${article.title} · 孟硕的个人网站`;
       return;
     }
   }
 
   if(hash === "about"){
     showView("about");
-    document.title = "关于 · 孟硕";
+    document.title = "关于 · 孟硕的个人网站";
     return;
   }
 
   showView("articles");
-  document.title = "文章 · 孟硕";
+  document.title = "文章 · 孟硕的个人网站";
 }
 
 /* ---------- 复制文章链接 ---------- */
